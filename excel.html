@@ -30,30 +30,79 @@
       background-clip: text; text-align: center;
     }
     .subtitle { font-size: 1.1rem; color: #a1a1aa; text-align: center; margin-bottom: 3rem; }
-    .status-card {
-      max-width: 700px; margin: 0 auto; background: rgba(255, 255, 255, 0.03);
-      backdrop-filter: blur(10px); border: 1px solid rgba(168, 85, 247, 0.15);
-      border-radius: 20px; padding: 3rem 2rem; text-align: center; position: relative; overflow: hidden;
+
+    .projects-grid { display: flex; flex-direction: column; gap: 2rem; align-items: center; }
+    .project-card {
+      background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px);
+      border: 1px solid rgba(168, 85, 247, 0.1); border-radius: 20px;
+      padding: 2rem; position: relative; overflow: hidden; max-width: 900px; width: 100%;
     }
-    .status-card::before {
+    .project-card::before {
       content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
-      background: linear-gradient(90deg, #a855f7, #ec4899); border-radius: 20px 20px 0 0;
+      background: linear-gradient(90deg, #a855f7, #ec4899);
     }
-    .status-icon { font-size: 3rem; margin-bottom: 1rem; }
-    .status-badge {
-      display: inline-block; background: rgba(168, 85, 247, 0.15); color: #a855f7;
-      padding: 0.4rem 1.2rem; border-radius: 20px; font-size: 0.9rem; font-weight: 600;
-      margin-bottom: 1.5rem; border: 1px solid rgba(168, 85, 247, 0.3);
+    .project-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+    .project-number {
+      background: linear-gradient(135deg, #a855f7, #ec4899); width: 40px; height: 40px;
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-weight: 700; flex-shrink: 0;
     }
-    .status-text { color: #d4d4d8; font-size: 1.05rem; line-height: 1.7; margin-bottom: 1.5rem; }
-    .tech-stack { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+    .project-title { font-size: 1.4rem; font-weight: 600; }
+    .project-description { color: #d4d4d8; margin-bottom: 2rem; }
+
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem; margin-bottom: 2rem;
+    }
+    .kpi {
+      background: rgba(168, 85, 247, 0.08); border: 1px solid rgba(168, 85, 247, 0.2);
+      border-radius: 12px; padding: 1rem; text-align: center;
+    }
+    .kpi strong { display: block; font-size: 1.4rem; color: #a855f7; }
+    .kpi span { font-size: 0.85rem; color: #a1a1aa; }
+
+    .preview {
+      display: block; width: 100%; height: auto; border-radius: 12px;
+      border: 1px solid rgba(168, 85, 247, 0.2); margin-bottom: 2rem;
+    }
+
+    .tech-stack { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
     .tech-tag {
       background: rgba(168, 85, 247, 0.1); color: #a855f7; padding: 0.4rem 0.8rem;
       border-radius: 20px; font-size: 0.85rem; font-weight: 500; border: 1px solid rgba(168, 85, 247, 0.2);
     }
+
+    .toggle-section { margin-bottom: 1rem; }
+    .toggle-btn {
+      width: 100%; display: flex; align-items: center; gap: 1rem; padding: 1rem 1.5rem;
+      background: rgba(168, 85, 247, 0.1); border: 1px solid rgba(168, 85, 247, 0.2);
+      border-radius: 12px; color: #ffffff; font-size: 1rem; font-weight: 600; cursor: pointer;
+    }
+    .toggle-btn:hover { background: rgba(168, 85, 247, 0.2); }
+    .toggle-text { flex: 1; text-align: left; }
+    .toggle-arrow { font-size: 0.8rem; transition: transform 0.3s ease; }
+    .toggle-btn.active .toggle-arrow { transform: rotate(180deg); }
+    .toggle-content {
+      display: none; padding: 1.5rem; background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(168, 85, 247, 0.2); border-top: none; border-radius: 0 0 12px 12px;
+    }
+    .toggle-content.active { display: block; }
+    .toggle-content p { color: #d4d4d8; margin-bottom: 1rem; }
+    .toggle-content ul { margin-left: 1.5rem; margin-bottom: 1rem; }
+    .toggle-content li { color: #d4d4d8; margin-bottom: 0.5rem; }
+
+    .github-row { margin-top: 1.5rem; }
+    .github-link {
+      display: inline-flex; align-items: center; gap: 0.5rem; color: #a855f7;
+      text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 0.5rem 1rem;
+      background: rgba(168, 85, 247, 0.1); border-radius: 8px; border: 1px solid rgba(168, 85, 247, 0.2);
+    }
+    .github-link:hover { background: rgba(168, 85, 247, 0.2); }
+
     @media (max-width: 768px) {
       .section-title { font-size: 2rem; }
       .container { padding: 1rem; }
+      .project-card { padding: 1.25rem; }
     }
   </style>
 </head>
@@ -65,14 +114,111 @@
       <p class="subtitle">Business analysis and reporting built with Advanced Excel</p>
     </div>
 
-    <div class="status-card">
-      <div class="status-icon">📈</div>
-      <div class="status-badge">Coming Soon</div>
-      <p class="status-text">Advanced Excel is part of my core toolkit alongside SQL Server and Power BI. I'm putting together a dedicated Excel project to showcase here — in the meantime, take a look at my SQL data warehouse and Power BI dashboard work.</p>
-      <div class="tech-stack">
-        <span class="tech-tag">Advanced Excel</span><span class="tech-tag">Business Analysis</span>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-number">1</div>
+          <h3 class="project-title">ABC Executive Summary &amp; Profitability Dashboard</h3>
+        </div>
+
+        <p class="project-description">
+          An interactive Excel dashboard that analyzes sales and profitability across product
+          categories, countries, regions and sales channels. KPI cards, Pivot Tables, slicers and
+          charts give an executive-level view of the business on a single screen.
+        </p>
+
+        <div class="kpi-grid">
+          <div class="kpi"><strong>$596,889</strong><span>Total Revenue</span></div>
+          <div class="kpi"><strong>$272,456</strong><span>Total Gross Profit</span></div>
+          <div class="kpi"><strong>45.65%</strong><span>Gross Profit Margin</span></div>
+          <div class="kpi"><strong>5,925</strong><span>Total Units Sold</span></div>
+          <div class="kpi"><strong>2,000</strong><span>Total Orders</span></div>
+          <div class="kpi"><strong>$324,433</strong><span>Cost of Goods Sold</span></div>
+        </div>
+
+        <img src="excel-dashboard.png" alt="ABC Executive Summary and Profitability Dashboard"
+             class="preview" onerror="this.style.display='none'">
+
+        <div class="tech-stack">
+          <span class="tech-tag">Microsoft Excel</span>
+          <span class="tech-tag">Pivot Tables</span>
+          <span class="tech-tag">Pivot Charts</span>
+          <span class="tech-tag">Slicers</span>
+          <span class="tech-tag">KPI Cards</span>
+          <span class="tech-tag">Map Visualization</span>
+          <span class="tech-tag">Profitability Analysis</span>
+        </div>
+
+        <div class="toggle-section">
+          <button class="toggle-btn" onclick="toggleSection(this)">
+            <span>📄</span>
+            <span class="toggle-text">What This Dashboard Shows</span>
+            <span class="toggle-arrow">▼</span>
+          </button>
+          <div class="toggle-content">
+            <ul>
+              <li><strong>Monthly trend:</strong> revenue compared with gross profit, month by month</li>
+              <li><strong>Top 5 countries:</strong> the highest-revenue markets</li>
+              <li><strong>Channels:</strong> Corporate, Marketplace, Online Store and Retail Partners</li>
+              <li><strong>Regions:</strong> Central, Northern, Southern and Western Europe</li>
+              <li><strong>Map:</strong> revenue distribution across countries</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="toggle-section">
+          <button class="toggle-btn" onclick="toggleSection(this)">
+            <span>🎛️</span>
+            <span class="toggle-text">Interactive Features</span>
+            <span class="toggle-arrow">▼</span>
+          </button>
+          <div class="toggle-content">
+            <p>Three slicers filter the dashboard:</p>
+            <ul>
+              <li><strong>Product Category:</strong> Camping, Cycling, Fitness, Hiking and Travel</li>
+              <li><strong>Country:</strong> performance for individual countries</li>
+              <li><strong>Quarter:</strong> Q1 to Q4</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="toggle-section">
+          <button class="toggle-btn" onclick="toggleSection(this)">
+            <span>🔄</span>
+            <span class="toggle-text">Project Workflow</span>
+            <span class="toggle-arrow">▼</span>
+          </button>
+          <div class="toggle-content">
+            <ul>
+              <li>Prepared and organized the business dataset</li>
+              <li>Summarized business metrics with Pivot Tables</li>
+              <li>Developed KPI cards for the key indicators</li>
+              <li>Created charts for revenue, profitability, channels and geography</li>
+              <li>Added slicers for dynamic filtering</li>
+              <li>Designed a single-view executive summary</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="github-row">
+          <a href="https://github.com/anshubalhara23/Executive-Summary-Profitability-Dashboard"
+             class="github-link" target="_blank" rel="noopener">⭐ View on GitHub</a>
+        </div>
       </div>
     </div>
   </div>
+
+  <script>
+    function toggleSection(button) {
+      const content = button.nextElementSibling;
+      const isActive = content.classList.contains('active');
+      const card = button.closest('.project-card');
+      card.querySelectorAll('.toggle-content, .toggle-btn').forEach(el => el.classList.remove('active'));
+      if (!isActive) {
+        content.classList.add('active');
+        button.classList.add('active');
+      }
+    }
+  </script>
 </body>
 </html>
